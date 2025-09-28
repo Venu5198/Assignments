@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Simple One-Page Website</title>
+  <meta name="description" content="A clean, single-file one-page website example." />
+  <style>
+    /* Basic reset */
+    * {box-sizing: border-box; margin: 0; padding: 0}
+    html,body {height: 100%; font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; color:#222}
+
+    /* Layout */
+    header {background: linear-gradient(135deg,#4f46e5,#06b6d4); color: #fff; padding: 48px 20px}
+    .container {max-width: 1000px; margin: 0 auto}
+    nav {display:flex; align-items:center; justify-content:space-between}
+    .brand {font-weight:700; letter-spacing:0.4px}
+    .nav-links a {color: rgba(255,255,255,0.9); text-decoration:none; margin-left:18px; font-weight:600}
+
+    .hero {display:flex; gap:32px; align-items:center; margin-top:36px}
+    .hero .left {flex:1}
+    .hero h1 {font-size:clamp(28px,4vw,44px); margin-bottom:12px}
+    .hero p {line-height:1.6; opacity:0.95}
+    .cta {margin-top:20px}
+    .btn {background:#fff; color:#111; padding:10px 16px; border-radius:10px; display:inline-block; text-decoration:none; font-weight:700}
+
+    .illustration {flex:1; display:flex; justify-content:center}
+    .card {background:rgba(255,255,255,0.12); padding:20px; border-radius:12px; backdrop-filter: blur(6px)}
+
+    main {padding:48px 20px}
+    .grid {display:grid; grid-template-columns:repeat(auto-fit, minmax(220px,1fr)); gap:20px}
+    .feature {padding:20px; border-radius:10px; background:#f8fafc; box-shadow:0 6px 18px rgba(16,24,40,0.06)}
+    .feature h3 {margin-bottom:8px}
+    .feature p {font-size:14px; color:#475569}
+
+    footer {padding:24px 20px; background:#0f172a; color:#e6eef8}
+    .footer-inner {max-width:1000px; margin:0 auto; display:flex; justify-content:space-between; align-items:center}
+
+    /* Utilities */
+    .center {text-align:center}
+    a.social {color:inherit; opacity:0.9; margin-left:8px; text-decoration:none}
+
+    /* Small screens */
+    @media (max-width:700px){
+      nav {flex-direction:column; gap:12px}
+      .hero {flex-direction:column}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <div class="brand">MySite</div>
+        <div class="nav-links">
+          <a href="#features">Features</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </nav>
+
+      <div class="hero">
+        <div class="left">
+          <h1>Simple, clean one-page website</h1>
+          <p>Ready-to-use single-file HTML example. Great for small projects, demos, portfolios, or learning how a minimal website is structured.</p>
+          <div class="cta">
+            <a class="btn" href="#contact">Get in touch</a>
+          </div>
+        </div>
+
+        <div class="illustration">
+          <div class="card">
+            <svg width="220" height="140" viewBox="0 0 220 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden>
+              <rect width="220" height="140" rx="12" fill="white"/>
+              <rect x="12" y="16" width="196" height="18" rx="3" fill="#e6eef8"/>
+              <rect x="12" y="44" width="120" height="10" rx="3" fill="#f1f5f9"/>
+              <rect x="12" y="64" width="180" height="10" rx="3" fill="#f1f5f9"/>
+              <rect x="12" y="84" width="90" height="10" rx="3" fill="#f1f5f9"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="features" class="container" style="margin-bottom:28px">
+      <h2 style="margin-bottom:14px">Features</h2>
+      <div class="grid">
+        <div class="feature">
+          <h3>Responsive</h3>
+          <p>Layouts adapt to mobile, tablet, and desktop with a simple grid and flexible type sizes.</p>
+        </div>
+        <div class="feature">
+          <h3>Single file</h3>
+          <p>HTML, CSS, and small JS live in one file — easy to edit and send.</p>
+        </div>
+        <div class="feature">
+          <h3>Accessible</h3>
+          <p>Semantic markup, good color contrast in header, and logical navigation anchors.</p>
+        </div>
+        <div class="feature">
+          <h3>Easy to extend</h3>
+          <p>Drop in your content, replace the SVG with an image, or add more sections as needed.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="container" style="margin-bottom:28px">
+      <h2 style="margin-bottom:10px">About this template</h2>
+      <p style="color:#334155; line-height:1.6">This compact template is ideal when you need a quick landing page or simple portfolio. It intentionally keeps dependencies and complexity to a minimum so you can learn or iterate quickly.</p>
+    </section>
+
+    <section id="contact" class="container">
+      <h2 style="margin-bottom:10px">Contact</h2>
+      <p style="margin-bottom:12px">Want to customize this page? Send a message.</p>
+      <form onsubmit="event.preventDefault(); alert('Thanks — form submission simulated.');" style="max-width:520px">
+        <label style="display:block; margin-bottom:8px">Name <input required style="width:100%; padding:10px; margin-top:6px; border-radius:8px; border:1px solid #cbd5e1"></label>
+        <label style="display:block; margin-top:10px; margin-bottom:8px">Email <input type="email" required style="width:100%; padding:10px; margin-top:6px; border-radius:8px; border:1px solid #cbd5e1"></label>
+        <label style="display:block; margin-top:10px; margin-bottom:8px">Message <textarea required rows="4" style="width:100%; padding:10px; margin-top:6px; border-radius:8px; border:1px solid #cbd5e1"></textarea></label>
+        <div style="margin-top:12px"><button class="btn" type="submit">Send</button></div>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>&copy; " + new Date().getFullYear() + " MySite</div>
+      <div>
+        <a class="social" href="#">Twitter</a>
+        <a class="social" href="#">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', e=>{
+        const href = a.getAttribute('href');
+        if(href.length>1){
+          e.preventDefault();
+          document.querySelector(href).scrollIntoView({behavior:'smooth', block:'start'});
+        }
+      });
+    });
+
+    // Replace footer year (fallback for environments where template string wasn't used above)
+    try{
+      const footer = document.querySelector('footer div');
+      if(footer && footer.textContent.includes('" + new Date().getFullYear() + "')){
+        footer.textContent = '© ' + new Date().getFullYear() + ' MySite';
+      }
+    }catch(e){/* ignore */}
+  </script>
+</body>
+</html>
